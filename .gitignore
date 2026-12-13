@@ -1,0 +1,7 @@
+build/
+assets/
+.vs/
+x64/
+Debug/
+Release/
+*.exe

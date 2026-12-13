@@ -1,5 +1,6 @@
 #pragma once
-#ifndef  Enemy_H
+#ifndef ENEMY_H
+#define ENEMY_H
 #include"Bullet.h"
 #include <SFML/Graphics/RenderWindow.hpp>
 #include <SFML/Graphics/Sprite.hpp>
@@ -39,7 +40,7 @@ public:
     //    std::cout << "Number of enemies: " <<size << std::endl;
 
         Health =20;
-        enemyTexture.loadFromFile("assets/enemies/ship6.png");
+        enemyTexture.loadFromFile("assets/enemies/Ship6.png");
         enemySprite.setTexture(enemyTexture);
         enemySprite.setPosition(x, y);
         enemySprite.setScale(100.0 / 127, 100.0 / 127);
@@ -114,7 +115,7 @@ public:
     void draw(RenderWindow& window,bool eq=false) {
         if (eq)
         {
-            enemyTexture.loadFromFile("assets/enemies/ship6.png");
+            enemyTexture.loadFromFile("assets/enemies/Ship6.png");
             enemySprite.setTexture(enemyTexture);
         }
             
@@ -146,5 +147,5 @@ public:
         }
 };
 
-#endif // ! Enemy_H
+#endif // ENEMY_H
 

@@ -1,5 +1,6 @@
 #pragma once
-#ifndef BULLET.h
+#ifndef BULLET_H
+#define BULLET_H
 #include <SFML/Graphics/RenderWindow.hpp>
 #include <SFML/Graphics/Sprite.hpp>
 #include"SFML/Graphics/Texture.hpp"
@@ -32,7 +33,7 @@ public:
 		Speed = 1.6f;
 		bulletCoordinates.x = x;
 		bulletCoordinates.y = y;
-		bulletTexture.loadFromFile("assets/Bullets/LaserBlue01.png");
+		bulletTexture.loadFromFile("assets/Bullets/laserBlue01.png");
 		bulletSprite.setTexture(bulletTexture);
 		bulletSprite.setPosition(x, y);
 		isActive = true;

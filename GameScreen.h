@@ -1,5 +1,6 @@
 #pragma once
-#ifndef GAMESCREEN.H
+#ifndef GAMESCREEN_H
+#define GAMESCREEN_H
 
  // !GAMESCREEN.H
 

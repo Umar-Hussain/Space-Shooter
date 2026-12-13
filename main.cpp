@@ -9,8 +9,9 @@ using namespace std;
 #include"Enemy.h"
 #include"gameOver.h"
 
-int main() {
-Label1:
+// Runs one game from the menu to the game-over screen.
+// Returns true when the player presses R to play again.
+static bool playSession() {
     RenderWindow window(sf::VideoMode(1200, 900), "SpaceShooter Game");
     int score = 0;
     string current = "Menu";
@@ -39,8 +40,6 @@ Label1:
     std::srand(static_cast<unsigned>(time(0)));
     Clock clock;
     float spawnTimer = 0;
-    float enemySpawnInterval = 5.0f;
-    bool enemySpawningStarted = false;
     float littleEnemiesSpawnTimer = 0;
     float littleEnemySpawnInterval = 30.0f;
     bool littleEnemySpawnStarted = false;
@@ -55,8 +54,10 @@ Label1:
         if (current == "Menu")
         {
             m.drawMenu(window);
-            if (Keyboard::isKeyPressed(Keyboard::S))
+            if (Keyboard::isKeyPressed(Keyboard::S)) {
                 current = "Game";
+                clock.restart();  // don't count time spent on the menu
+            }
         }
 
         else if (current == "gameOver")
@@ -65,15 +66,14 @@ Label1:
 
             g.drawgameover(window);
             if (Keyboard::isKeyPressed(Keyboard::R))
-                goto Label1;
+                return true;
 
 
         }
         else   if (current == "Game") {
-            if (Keyboard::isKeyPressed) {
-                P1.handleMovements();
-                P1.updateBullets();
-            }
+            // Movement and shooting read the keyboard themselves.
+            P1.handleMovements();
+            P1.updateBullets();
             if (P1.getHealth() <= 0) {
                 current = "gameOver";
 
@@ -82,12 +82,6 @@ Label1:
             float deltaTime = clock.restart().asSeconds();
             spawnTimer += deltaTime;
 
-            littleEnemiesSpawnTimer += deltaTime;
-            if (littleEnemiesSpawnTimer >= littleEnemySpawnInterval) {
-                float randomX = static_cast<float>(std::rand() % 1200);  // Random X position
-                enemies.push_back(Enemy(randomX, 0));  // Spawn little enemies
-                littleEnemiesSpawnTimer = 0;
-            }
             if (spawnTimer >= 4.0f) {
                 float randomX = static_cast<float>(std::rand() % globalBoundsX);
                 asteroids.push_back(Asteroid(randomX, 0));
@@ -190,7 +184,6 @@ Label1:
 
 
             for (size_t i = 0; i < asteroids.size(); ++i) {
-                bool asteroidDestroyed = false;
 
 
                 asteroids[i].fall(0.5f);
@@ -243,6 +236,13 @@ Label1:
             }
         }
         window.display();
+    }
+    return false;
+}
+
+int main() {
+    while (playSession()) {
+        // play again
     }
     return 0;
 }

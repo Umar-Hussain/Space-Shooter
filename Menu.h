@@ -1,5 +1,6 @@
 #pragma once
-#ifndef  MENU-H
+#ifndef MENU_H
+#define MENU_H
 #include"SFML/Graphics.hpp"
 using namespace sf;
 using namespace std;
@@ -28,5 +29,5 @@ public:
 
 
 };
-#endif // ! MENU-H
+#endif // MENU_H
 

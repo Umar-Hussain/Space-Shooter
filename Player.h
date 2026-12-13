@@ -1,5 +1,6 @@
 #pragma once
-#ifndef PLAYER.H
+#ifndef PLAYER_H
+#define PLAYER_H
 const int maxBullets = 10;
  // !PLAYER.H
 #include"Bullet.h"
@@ -38,7 +39,7 @@ public:
 		Health = 200;
 		playerCoordinates.x = 600;
 		playerCoordinates.y = 400;
-		playerTexture.loadFromFile("assets/Player.png");
+		playerTexture.loadFromFile("assets/Player.PNG");
 		playerSprite.setPosition(playerCoordinates.x, playerCoordinates.y);
 		playerSprite.setTexture(playerTexture);
 		playerSprite.setScale(.1, .1);

@@ -1,6 +1,7 @@
 #pragma once
 
 #ifndef ASTEROIDS_H
+#define ASTEROIDS_H
 #include <SFML/Graphics/RenderWindow.hpp>
 #include <SFML/Graphics/Sprite.hpp>
 #include"SFML/Graphics/Texture.hpp"
